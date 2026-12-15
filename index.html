@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガス橋 抽選申込ナビ</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@700;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3b3b3b;--ink:#ece6d8;--gold:#c8b58c;--mute:#a39c8c;--line:rgba(200,181,140,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.w{max-width:440px;margin:0 auto;padding:0 16px}
+.card{background:linear-gradient(#1a1a1a,#111);border:1.875px solid var(--gold);border-radius:6px;box-shadow:0 0 0 5px #111,0 0 0 6px rgba(200,181,140,.35);padding:20px;margin:0 6px 22px}
+.cap{font-family:"M PLUS 1p",sans-serif;font-weight:700;color:var(--gold);font-size:13px;letter-spacing:.3em;margin:0 0 10px}
+input,select,button,a{font:16px "Noto Sans JP",sans-serif}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{text-align:center;padding:48px 16px 24px}
+.emb{display:block;width:88px;height:88px;margin:0 auto 14px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.hero h1{font-family:"M PLUS 1p",sans-serif;font-weight:800;color:var(--gold);font-size:clamp(32px,9vw,44px);line-height:1.1;letter-spacing:.04em;margin:0}
+.hero .sub{font-weight:700;letter-spacing:.5em;font-size:14px;margin:6px 0 4px;padding-left:.5em}
+.hero .meta{color:var(--mute);font-size:13px}
+.rule{height:1px;max-width:340px;margin:20px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+</style>
+<header class="hero">
+ <img class="emb" src="logo.png" alt="ムサセン" width="88" height="88">
+ <h1>抽選申込</h1>
+ <div class="sub">ガス橋緑地野球場</div>
+ <div class="meta">うぐいすネット</div>
+ <div class="rule"></div>
+</header>
+
+<style>
+.lb{display:block;color:var(--mute);font-size:12px;margin-bottom:4px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+input[type=date],input[type=time],.nm{width:100%;padding:10px 12px;border-radius:4px;border:1px solid var(--line);background:#0c0c0c;color:var(--ink);min-height:48px;color-scheme:dark}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.faces label{position:relative;display:grid;place-items:center;min-height:52px;border-radius:4px;border:1px solid var(--line);background:#0c0c0c;font-family:"M PLUS 1p",sans-serif;font-weight:700;cursor:pointer;color:var(--mute)}
+.faces input{position:absolute;opacity:0;pointer-events:none}
+.faces label:has(input:checked){border-color:var(--gold);color:var(--gold);background:#161410}
+.faces label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+.faces b{position:absolute;top:-9px;right:-7px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#111;font-size:12px;display:grid;place-items:center}
+.faces b:empty{display:none}
+.hint{color:var(--mute);font-size:12px;margin-top:8px}
+</style>
+<main class="w">
+<style>
+.mo{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 6px 14px;margin:0 -10px 8px;scrollbar-width:none}
+.mo::-webkit-scrollbar{display:none}
+.mo button{flex:none;scroll-snap-align:center;position:relative;width:64px;min-height:64px;border-radius:50%;background:#111;border:1.5px solid var(--line);color:var(--mute);font-family:"M PLUS 1p",sans-serif;font-weight:800;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.mo button small{display:block;font-size:10px;font-weight:700;margin-top:2px}
+.mo button[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold);box-shadow:0 0 0 3px #3b3b3b,0 0 0 4px rgba(200,181,140,.6)}
+.mo button.ok::after{content:"✓";position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#111;border:1.5px solid var(--gold);color:var(--gold);font-size:11px;display:grid;place-items:center}
+</style>
+ <div class="mo" id="mo" aria-label="利用月"></div>
+ <section class="card">
+  <p class="cap">日 時</p>
+  <label class="lb" for="dt">抽選日</label>
+  <input type="date" id="dt">
+  <div class="f2">
+   <div><label class="lb" for="t1">開始</label><input type="time" id="t1" step="1800"></div>
+   <div><label class="lb" for="t2">終了</label><input type="time" id="t2" step="1800"></div>
+  </div>
+ </section>
+
+ <section class="card">
+  <p class="cap">グラウンド面</p>
+  <div class="faces" id="faces"></div>
+  <div class="hint">使いたい順にタップ。順番がそのまま希望順位になります。</div>
+ </section>
+
+<style>
+.top{display:flex;align-items:flex-end;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.top .d{flex:1;font-family:"M PLUS 1p",sans-serif;font-weight:800;color:var(--gold);font-size:24px;line-height:1.2;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+.top .n{font-family:"M PLUS 1p",sans-serif;font-weight:800;color:var(--gold);font-size:44px;line-height:1;text-align:right}
+.top .n small{display:block;font-size:11px;color:var(--mute);font-weight:400}
+.ss{color:var(--mute);font-size:12px;margin-top:8px}
+.pri{list-style:none;margin:6px 0 0;padding:0}
+.pri li{display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.pri li:last-child{border-bottom:0}
+.pri i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#111;font-style:normal;display:grid;place-items:center;font-family:"M PLUS 1p",sans-serif;font-weight:800;font-size:18px;line-height:1}
+.pri i small{font-size:10px;margin-left:1px}
+.pri li span{font-family:"M PLUS 1p",sans-serif;font-weight:700;font-size:20px}
+a.go{display:block;margin:4px 6px 8px;background:var(--gold);color:#111;text-align:center;font-family:"M PLUS 1p",sans-serif;font-weight:800;font-size:20px;letter-spacing:.1em;padding:16px;border-radius:6px;text-decoration:none;box-shadow:0 0 0 5px #3b3b3b,0 0 0 6px rgba(200,181,140,.5)}
+.sv{color:var(--mute);font-size:12px;text-align:center;min-height:1.4em;margin-bottom:18px}
+</style>
+ <section class="card">
+  <div class="top"><div class="d" id="sd"></div><div class="n"><span id="cnt"></span><small>コマ</small></div></div>
+  <div class="ss" id="ss"></div>
+  <ol class="pri" id="pri"></ol>
+ </section>
+ <a class="go" id="go" href="https://www.yoyaku.city.ota.tokyo.jp/eshisetsu/menu/Welcome.cgi" target="_blank" rel="noopener">抽選開始</a>
+ <button class="done" id="doneBtn" type="button" hidden>抽選完了</button>
+ <div class="sv" id="sv"></div>
+
+<style>
+.me{margin:0 6px 14px}.me.f2{margin-top:0}
+button.done{display:block;width:calc(100% - 12px);margin:14px 6px 8px;background:transparent;color:var(--gold);border:1.875px solid var(--gold);font-family:"M PLUS 1p",sans-serif;font-weight:800;font-size:20px;letter-spacing:.1em;padding:14px;border-radius:6px;cursor:pointer}
+button.done[hidden]{display:none}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.log li:last-child{border-bottom:0}
+.log .who{font-weight:700}
+.log .st{font-size:12px;color:var(--gold);text-align:right;align-self:center}
+.log .st.wip{color:var(--mute)}
+.log .tm{grid-column:1/-1;font-size:12px;color:var(--mute)}
+.log .tm b{color:var(--gold);font-weight:400;margin-right:4px}
+.empty{color:var(--mute);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.row>*{flex:1 1 140px;min-height:48px;border-radius:4px;font-weight:700;cursor:pointer;display:grid;place-items:center;text-decoration:none;font-size:15px}
+.line{background:#06c755;color:#fff;border:0}
+.copy{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.msg{font-size:12px;color:var(--mute);margin-top:6px;min-height:1.4em}
+</style>
+ <section class="card">
+  <p class="cap">完 了 報 告</p>
+  <ul class="log" id="log"><li class="empty">まだ申込はありません</li></ul>
+ </section>
+</main>
+<div style="height:24px"></div>
+<style>
+.ub{position:fixed;top:12px;right:12px;z-index:20;width:48px;height:48px;border-radius:50%;background:#111;border:1.875px solid var(--gold);box-shadow:0 0 0 3px #111,0 4px 12px rgba(0,0,0,.4);color:var(--gold);display:grid;place-items:center;cursor:pointer;font-family:"M PLUS 1p",sans-serif;font-weight:800;font-size:18px;padding:0}
+.ub.set{background:var(--gold);color:#111}
+.ov{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);display:flex;justify-content:flex-end}
+.ov[hidden]{display:none}
+.pn{width:min(380px,100%);height:100%;overflow-y:auto;background:linear-gradient(#1a1a1a,#111);border-left:1.875px solid var(--gold);padding:20px 18px 40px}
+.pn h2{font-family:"M PLUS 1p",sans-serif;color:var(--gold);font-size:20px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center}
+.x{background:none;border:0;color:var(--mute);font-size:28px;width:44px;height:44px;cursor:pointer}
+.who{background:#0c0c0c;border:1px solid var(--line);border-radius:4px;padding:12px;margin:10px 0 22px}
+.who b{display:block;font-family:"M PLUS 1p",sans-serif;font-size:20px;color:var(--gold)}
+.who span{font-size:13px;color:var(--mute)}
+.mem{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.mem button{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:#0c0c0c;border:1px solid var(--line);border-radius:4px;color:var(--ink);cursor:pointer;text-align:left}
+.mem button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#161410}
+.mem small{color:var(--mute);font-size:12px}
+.up{display:grid;place-items:center;min-height:52px;margin-top:8px;border:1.5px dashed var(--gold);border-radius:4px;color:var(--gold);font-weight:700;cursor:pointer}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.up:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.um{font-size:12px;color:var(--mute);margin-top:8px;min-height:1.4em}
+</style>
+<button class="ub" id="ub" type="button" aria-label="ユーザー設定"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+<div class="ov" id="ov" hidden>
+ <div class="pn" role="dialog" aria-modal="true" aria-labelledby="pnT">
+  <h2 id="pnT">ユーザー<button class="x" id="pnX" type="button" aria-label="閉じる">×</button></h2>
+  <div class="who" id="who"></div>
+  <p class="cap">あ な た は ど れ ？</p>
+  <ul class="mem" id="mem"></ul>
+  <p class="cap" style="margin-top:24px">メ ン バ ー 表</p>
+  <label class="up">Excelファイルを選ぶ<input type="file" id="xl" accept=".xlsx,.xls,.csv"></label>
+  <div class="um" id="um">列：名前・利用者番号（パスワード列は読み込みません）</div>
+ </div>
+</div>
+
+<script>
+// ▼ Firebaseの設定（Firebaseの画面からコピーしたものに置き換える）
+const FIREBASE_CONFIG={apiKey:"AIzaSyCBFqqelzVQSqn2ppcfevRrZ3wA5EGpDoM",authDomain:"musasen-gasbashi.firebaseapp.com",projectId:"musasen-gasbashi",storageBucket:"musasen-gasbashi.firebasestorage.app",messagingSenderId:"526097298561",appId:"1:526097298561:web:b954945952f1c82dff8980"};
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const W="日月火水木金土";
+const K="gasbashi-nav";
+let loc={};try{loc=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const saveLoc=()=>{try{localStorage.setItem(K,JSON.stringify(loc))}catch(e){}};
+let cfg={date:"2027-02-20",t1:"09:00",t2:"11:00",faces:[6,7,8,3]};
+let cfgs={};
+const BASE={...cfg,faces:cfg.faces.slice()};
+const pad=n=>String(n).padStart(2,"0");
+const now=new Date();
+const ymOf=m=>{const y=now.getFullYear()+(m<now.getMonth()+1?1:0);return `${y}-${pad(m)}`};
+let ym=(()=>{const d=new Date(now.getFullYear(),now.getMonth()+2,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`})();
+const firstSat=k=>{const [y,m]=k.split("-").map(Number);const d=new Date(y,m-1,1);d.setDate(1+(6-d.getDay()+7)%7);return `${y}-${pad(m)}-${pad(d.getDate())}`};
+const lastDay=k=>{const [y,m]=k.split("-").map(Number);return `${k}-${pad(new Date(y,m,0).getDate())}`};
+const cfgFor=k=>{if(cfgs[k])return {...cfgs[k],faces:cfgs[k].faces.slice()};for(const m of [cfgs.main,BASE])if(m&&m.date.startsWith(k))return {...m,faces:m.faces.slice()};return {date:firstSat(k),t1:cfg.t1||"09:00",t2:cfg.t2||"11:00",faces:cfg.faces.slice()}};
+let logs=[];
+$("faces").innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<label><input type="checkbox" value="${n}"><span>${n}号面</span><b></b></label>`).join("");
+const boxes=[...$("faces").querySelectorAll("input")];
+const fmt=d=>{if(!d)return"日付未選択";const [y,m,dd]=d.split("-").map(Number);if(!m)return"日付未選択";return `${m}/${dd}（${W[new Date(y,m-1,dd).getDay()]}）`};
+const hm=t=>t?t.replace(/^0/,""):"--:--";
+const time=()=>`${hm(cfg.t1)}〜${hm(cfg.t2)}`;
+const key=()=>`${cfg.date}_${cfg.t1}_${cfg.t2}`;
+const stamp=ms=>{const d=new Date(ms);return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`};
+const faceTxt=()=>cfg.faces.length?cfg.faces.map((n,i)=>`${i+1}位 ${n}号面`).join("\n"):"面未選択";
+const fill=()=>{$("dt").min=`${ym}-01`;$("dt").max=lastDay(ym);$("dt").value=cfg.date;$("t1").value=cfg.t1;$("t2").value=cfg.t2;boxes.forEach(b=>b.checked=cfg.faces.includes(b.value*1))};
+const mine=()=>logs.find(l=>l.id===loc.cur);
+const renderLog=()=>{
+ const k=key();const list=logs.filter(l=>l.key.startsWith(ym));
+ $("log").innerHTML=list.length?list.map(l=>`<li><span class="who">${esc(l.name)}</span><span class="st${l.done?"":" wip"}">${l.done?"完了":"申込中"}</span><span class="tm">${l.uid?`<b>利用者番号</b>${esc(l.uid)}　`:""}${l.faces.length?`<b>面</b>${esc(l.faces.join("→"))}<br>`:""}<b>申込開始</b>${stamp(l.started)}${l.done?`　<b>抽選完了</b>${stamp(l.done)}`:""}</span></li>`).join(""):`<li class="empty">まだ申込はありません</li>`;
+ const m=mine();$("doneBtn").hidden=!(m&&!m.done&&m.key===k);
+};
+const renderMo=()=>{
+ const me=loc.name||"";
+ $("mo").innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>{const k=ymOf(m);const done=me&&logs.some(l=>l.key.startsWith(k)&&l.name===me&&l.done);return `<button type="button" data-k="${k}" aria-pressed="${k===ym}" class="${done?"ok":""}">${m}<small>月</small></button>`}).join("");
+};
+$("mo").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;ym=b.dataset.k;cfg=cfgFor(ym);fill();render();const n=$("mo").querySelector(`[data-k="${ym}"]`);n&&(n.focus(),n.scrollIntoView({inline:"center",block:"nearest"}))});
+$("mo").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const bs=[...$("mo").querySelectorAll("button")];const i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=bs[(i+(e.key==="ArrowRight"?1:11))%12];n.click()});
+const render=()=>{
+ $("sd").textContent=`${fmt(cfg.date)} ${time()}`;
+ $("cnt").textContent=cfg.faces.length;
+ $("ss").textContent=cfg.faces.length?"この順に希望順位をつけて申し込む":"面が選ばれていません";
+ $("pri").innerHTML=cfg.faces.map((n,i)=>`<li><i>${i+1}<small>位</small></i><span>${n}号面</span></li>`).join("");
+ boxes.forEach(b=>{const i=cfg.faces.indexOf(b.value*1);b.parentNode.querySelector("b").textContent=i<0?"":i+1});
+ renderLog();
+ renderMo();
+};
+let members=[];
+const renderUser=()=>{
+ const set=!!loc.name;
+ $("ub").classList.toggle("set",set);
+ $("ub").innerHTML=set?esc(loc.name.slice(0,1)):'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+ $("who").innerHTML=set?`<b>${esc(loc.name)}</b><span>利用者番号 ${esc(loc.uid||"―")}</span>`:`<span>下のリストから自分を選んでください</span>`;
+ $("mem").innerHTML=members.length?members.map((m,i)=>`<li><button type="button" data-i="${i}" aria-pressed="${m.name===loc.name&&m.uid===(loc.uid||"")}"><span>${esc(m.name)}</span><small>${esc(m.uid)}</small></button></li>`).join(""):`<li class="empty">メンバー表がまだありません。下からExcelを読み込んでください</li>`;
+};
+const openP=on=>{$("ov").hidden=!on;if(on){renderUser();$("pnX").focus()}else $("ub").focus()};
+$("ub").addEventListener("click",()=>openP(true));
+$("pnX").addEventListener("click",()=>openP(false));
+$("ov").addEventListener("click",e=>{if(e.target===$("ov"))openP(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ov").hidden)openP(false)});
+$("mem").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const m=members[+b.dataset.i];loc.name=m.name;loc.uid=m.uid;saveLoc();renderUser();$("sv").textContent=`${m.name}さんとして登録しました`});
+const loadXLSX=()=>window.XLSX?Promise.resolve():new Promise((ok,ng)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=ok;sc.onerror=ng;document.head.appendChild(sc)});
+const parse=rows=>{
+ rows=rows.map(r=>r.map(c=>String(c??"").trim())).filter(r=>r.some(Boolean));
+ if(!rows.length)return[];
+ const h=rows[0];
+ let ni=h.findIndex(c=>/名前|氏名|name/i.test(c)),ui=h.findIndex(c=>/利用者|番号|ID/i.test(c)&&!/パス|pass/i.test(c));
+ let body=rows;
+ if(ni>=0||ui>=0){body=rows.slice(1)}
+ if(ni<0)ni=0;
+ if(ui<0)ui=body[0]?body[0].findIndex((c,i)=>i!==ni&&/^\d{4,10}$/.test(c)):-1;
+ return body.map(r=>({name:(r[ni]||"").slice(0,30),uid:ui>=0?(r[ui]||"").replace(/[^0-9]/g,"").slice(0,10):""})).filter(m=>m.name);
+};
+$("xl").addEventListener("change",async()=>{
+ const f=$("xl").files[0];if(!f)return;
+ $("um").textContent="読み込み中…";
+ try{
+  await loadXLSX();
+  const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});
+  const list=parse(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false}));
+  $("xl").value="";
+  if(!list.length){$("um").textContent="名前が見つかりませんでした。1行目に「名前」「利用者番号」の見出しを入れてください";return}
+  members=list;renderUser();
+  if(!db){$("um").textContent=`${list.length}人を読み込みました（この端末だけ）`;return}
+  const old=await db.collection("members").get();
+  for(const d of old.docs)await db.doc("members/"+d.id).delete();
+  for(let i=0;i<list.length;i++)await db.doc("members/m"+String(i).padStart(3,"0")).set({...list[i],order:i});
+  $("um").textContent=`${list.length}人を登録しました。チーム全員の画面に出ます`;
+ }catch(e){$("um").textContent="読み込めませんでした（ファイル形式を確認してください）"}
+});
+renderUser();
+let db=null,ready=false,canWrite=true,tmr=null;
+const push=()=>{
+ render();
+ if(!db||!ready||!canWrite)return;
+ clearTimeout(tmr);
+ tmr=setTimeout(async()=>{
+  try{await db.doc("cfg/"+ym).set({date:cfg.date,t1:cfg.t1,t2:cfg.t2,faces:cfg.faces});$("sv").textContent="チーム全員の画面に反映しました"}
+  catch(e){canWrite=false;$("sv").textContent="共有できませんでした（通信を確認してください）"}
+ },400);
+};
+$("dt").addEventListener("change",()=>{cfg.date=$("dt").value;push()});
+$("t1").addEventListener("change",()=>{cfg.t1=$("t1").value;push()});
+$("t2").addEventListener("change",()=>{cfg.t2=$("t2").value;push()});
+boxes.forEach(b=>b.addEventListener("change",()=>{const n=b.value*1;cfg.faces=cfg.faces.filter(x=>x!==n);if(b.checked)cfg.faces.push(n);push()}));
+$("go").addEventListener("click",e=>{
+ const nm=(loc.name||"").trim();
+ if(!nm){e.preventDefault();openP(true);return}
+ if(!db){$("sv").textContent="記録できませんでした（このまま申し込めます）";return}
+ const id="l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const row={name:nm.slice(0,30),uid:loc.uid||"",faces:cfg.faces.slice(),key:key(),started:Date.now(),done:0};
+ loc.cur=id;saveLoc();
+ logs=[{id,...row},...logs.filter(l=>l.id!==id)];render();
+ db.doc("log/"+id).set(row).then(()=>{$("sv").textContent="申込開始を記録しました。終わったら「抽選完了」を押してください"}).catch(()=>{$("sv").textContent="記録できませんでした（通信を確認してください）"});
+});
+$("doneBtn").addEventListener("click",async()=>{
+ const m=mine();if(!m||!db)return;
+ const t=Date.now();
+ try{await db.doc("log/"+m.id).update({done:t});m.done=t;render();$("sv").textContent="抽選完了を記録しました"}
+ catch(e){$("sv").textContent="記録できませんでした"}
+});
+cfg=cfgFor(ym);fill();render();
+setTimeout(()=>{const n=$("mo").querySelector('[aria-pressed="true"]');n&&n.scrollIntoView({inline:"center",block:"nearest"})},50);
+const ok=s=>/^\d{2}:\d{2}$/.test(s)?s:"";
+(async()=>{
+ try{
+  if(!FIREBASE_CONFIG.projectId)return;
+  const V="https://www.gstatic.com/firebasejs/10.12.2/";
+  const A=await import(V+"firebase-app.js"),F=await import(V+"firebase-firestore.js");
+  const fs=F.getFirestore(A.initializeApp(FIREBASE_CONFIG));
+  const wq=q=>({orderBy:(f,d)=>wq(F.query(q,F.orderBy(f,d))),limit:n=>wq(F.query(q,F.limit(n))),onSnapshot:(ok,ng)=>F.onSnapshot(q,ok,ng),get:()=>F.getDocs(q)});
+  db={doc:p=>{const r=F.doc(fs,p);return {set:v=>F.setDoc(r,v),update:v=>F.updateDoc(r,v),delete:()=>F.deleteDoc(r)}},collection:p=>wq(F.collection(fs,p))};
+  db.collection("cfg").onSnapshot(q=>{
+   const o={};
+   q.docs.forEach(s=>{const d=s.data();o[s.id]={date:/^\d{4}-\d{2}-\d{2}$/.test(d.date)?d.date:"",t1:ok(d.t1),t2:ok(d.t2),faces:Array.isArray(d.faces)?d.faces.map(Number).filter(n=>n>=1&&n<=8):[]}});
+   cfgs=o;cfg=cfgFor(ym);
+   if(!document.activeElement||!["dt","t1","t2"].includes(document.activeElement.id))fill();
+   render();
+   if(!q.metadata||!q.metadata.fromCache)ready=true;
+  },()=>{});
+  db.collection("members").orderBy("order").onSnapshot(q=>{
+   members=q.docs.map(d=>{const x=d.data();return {name:String(x.name||"").slice(0,30),uid:String(x.uid||"").replace(/[^0-9]/g,"")}}).filter(m=>m.name);
+   renderUser();
+  },()=>{});
+  db.collection("log").orderBy("started","desc").limit(60).onSnapshot(q=>{
+   logs=q.docs.map(d=>{const x=d.data();return {id:d.id,name:String(x.name||""),uid:String(x.uid||""),faces:Array.isArray(x.faces)?x.faces.map(Number):[],key:String(x.key||""),started:Number(x.started)||0,done:Number(x.done)||0}});
+   render();
+  },()=>{});
+ }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
