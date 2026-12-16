@@ -43,13 +43,21 @@ input,select,button,a{font:16px "Noto Sans JP",sans-serif}
 input[type=date],input[type=time]{display:block;-webkit-appearance:none;appearance:none;max-width:100%;text-align:left}
 input::-webkit-date-and-time-value{text-align:left;margin:0}
 input[type=date],input[type=time],.nm{width:100%;padding:10px 12px;border-radius:4px;border:1px solid var(--line);background:#0c0c0c;color:var(--ink);min-height:48px;color-scheme:dark}
-.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.faces label{position:relative;display:grid;place-items:center;min-height:52px;border-radius:4px;border:1px solid var(--line);background:#0c0c0c;font-family:"M PLUS 1p",sans-serif;font-weight:700;cursor:pointer;color:var(--mute)}
-.faces input{position:absolute;opacity:0;pointer-events:none}
-.faces label:has(input:checked){border-color:var(--gold);color:var(--gold);background:#161410}
-.faces label:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
-.faces b{position:absolute;top:-9px;right:-7px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#111;font-size:12px;display:grid;place-items:center}
-.faces b:empty{display:none}
+.rows{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.r{border:1px solid var(--line);border-radius:6px;background:#0c0c0c;padding:10px;display:grid;gap:8px}
+.r.dup{border-color:#c0392b}
+.rh{display:flex;align-items:center;gap:8px}
+.no{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#111;font-style:normal;display:grid;place-items:center;font-family:"M PLUS 1p",sans-serif;font-weight:800;font-size:18px}
+.rf{flex:1;min-height:44px;padding:0 10px;border-radius:4px;border:1px solid var(--gold);background:#161410;color:var(--gold);font:700 17px "M PLUS 1p",sans-serif;-webkit-appearance:none;appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8b58c' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:16px}
+.ic{flex:none;width:40px;height:44px;border-radius:4px;border:1px solid var(--line);background:#111;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.ic:disabled{opacity:.3;cursor:default}
+.ic svg{width:18px;height:18px}
+.rt{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.rt span{color:var(--mute)}
+.r input{min-height:44px}
+.dupm{color:#e57373;font-size:12px}
+.add{width:100%;margin-top:12px;min-height:48px;border-radius:6px;border:1.5px dashed var(--gold);background:transparent;color:var(--gold);font:800 16px "M PLUS 1p",sans-serif;cursor:pointer}
+.add:disabled{opacity:.4;cursor:default}
 .hint{color:var(--mute);font-size:12px;margin-top:8px}
 </style>
 <main class="w view" id="v-gasbashi">
@@ -62,22 +70,6 @@ input[type=date],input[type=time],.nm{width:100%;padding:10px 12px;border-radius
 .mo button.ok::after{content:"✓";position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#111;border:1.5px solid var(--gold);color:var(--gold);font-size:11px;display:grid;place-items:center}
 </style>
  <div class="mo" id="mo" aria-label="利用月"></div>
- <section class="card">
-  <p class="cap">日 時</p>
-  <label class="lb" for="dt">抽選日</label>
-  <input type="date" id="dt">
-  <div class="f2">
-   <div><label class="lb" for="t1">開始</label><input type="time" id="t1" step="1800"></div>
-   <div><label class="lb" for="t2">終了</label><input type="time" id="t2" step="1800"></div>
-  </div>
- </section>
-
- <section class="card">
-  <p class="cap">グラウンド面</p>
-  <div class="faces" id="faces"></div>
-  <div class="hint">使いたい順にタップ。順番がそのまま希望順位になります。</div>
- </section>
-
 <style>
 .top{display:flex;align-items:flex-end;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .top .d{flex:1;font-family:"M PLUS 1p",sans-serif;font-weight:800;color:var(--gold);font-size:24px;line-height:1.2;padding-bottom:6px;border-bottom:2px solid var(--gold)}
@@ -94,9 +86,10 @@ a.go{display:block;margin:4px 6px 8px;background:var(--gold);color:#111;text-ali
 .sv{color:var(--mute);font-size:12px;text-align:center;min-height:1.4em;margin-bottom:18px}
 </style>
  <section class="card">
-  <div class="top"><div class="d" id="sd"></div><div class="n"><span id="cnt"></span><small>コマ</small></div></div>
-  <div class="ss" id="ss"></div>
-  <ol class="pri" id="pri"></ol>
+  <div class="top"><div class="d">抽選申込一覧</div><div class="n"><span id="cnt"></span><small>／12コマ</small></div></div>
+  <div class="ss">番号が優先順位です。▲▼で入れ替えできます</div>
+  <ol class="rows" id="rows"></ol>
+  <button class="add" id="add" type="button">＋ 申込を追加</button>
  </section>
  <a class="go" id="go" href="https://www.yoyaku.city.ota.tokyo.jp/eshisetsu/menu/Welcome.cgi" target="_blank" rel="noopener">抽選開始</a>
  <button class="done" id="doneBtn" type="button" hidden>抽選完了</button>
@@ -213,26 +206,40 @@ const W="日月火水木金土";
 const K="gasbashi-nav";
 let loc={};try{loc=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 const saveLoc=()=>{try{localStorage.setItem(K,JSON.stringify(loc))}catch(e){}};
-let cfg={date:"2027-02-20",t1:"09:00",t2:"11:00",faces:[6,7,8,3]};
+const R=(date,t1,t2,face)=>({date,t1,t2,face});
+let cfg={rows:[6,7,8,3].map(f=>R("2027-02-20","09:00","11:00",f))};
 let cfgs={};
-const BASE={...cfg,faces:cfg.faces.slice()};
+const BASE={rows:cfg.rows.map(r=>({...r}))};
+const MAXR=12;
 const pad=n=>String(n).padStart(2,"0");
 const now=new Date();
 const ymOf=m=>{const y=now.getFullYear()+(m<now.getMonth()+1?1:0);return `${y}-${pad(m)}`};
 let ym=(()=>{const d=new Date(now.getFullYear(),now.getMonth()+2,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`})();
 const firstSat=k=>{const [y,m]=k.split("-").map(Number);const d=new Date(y,m-1,1);d.setDate(1+(6-d.getDay()+7)%7);return `${y}-${pad(m)}-${pad(d.getDate())}`};
 const lastDay=k=>{const [y,m]=k.split("-").map(Number);return `${k}-${pad(new Date(y,m,0).getDate())}`};
-const cfgFor=k=>{if(cfgs[k])return {...cfgs[k],faces:cfgs[k].faces.slice()};for(const m of [cfgs.main,BASE])if(m&&m.date.startsWith(k))return {...m,faces:m.faces.slice()};return {date:firstSat(k),t1:cfg.t1||"09:00",t2:cfg.t2||"11:00",faces:cfg.faces.slice()}};
+const copy=c=>({rows:c.rows.map(r=>({...r}))});
+const cfgFor=k=>{if(cfgs[k])return copy(cfgs[k]);for(const m of [cfgs.main,BASE])if(m&&m.rows.length&&m.rows[0].date.startsWith(k))return copy(m);const d=firstSat(k);return {rows:cfg.rows.map(r=>({...r,date:d}))}};
 let logs=[];
-$("faces").innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<label><input type="checkbox" value="${n}"><span>${n}号面</span><b></b></label>`).join("");
-const boxes=[...$("faces").querySelectorAll("input")];
 const fmt=d=>{if(!d)return"日付未選択";const [y,m,dd]=d.split("-").map(Number);if(!m)return"日付未選択";return `${m}/${dd}（${W[new Date(y,m-1,dd).getDay()]}）`};
 const hm=t=>t?t.replace(/^0/,""):"--:--";
-const time=()=>`${hm(cfg.t1)}〜${hm(cfg.t2)}`;
-const key=()=>`${cfg.date}_${cfg.t1}_${cfg.t2}`;
+const key=()=>`${ym}_list`;
+const add2h=t=>{if(!t)return"";const [h,m]=t.split(":").map(Number);return `${pad(Math.min(23,h+2))}:${pad(m)}`};
+const ico={up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 15l6-6 6 6"/></svg>',dn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
+const dupSet=()=>{const seen={},d=new Set();cfg.rows.forEach((r,i)=>{const k=r.date+r.t1+r.face;if(k in seen){d.add(i);d.add(seen[k])}else seen[k]=i});return d};
+const markDup=()=>{const d=dupSet();$("rows").querySelectorAll(".r").forEach((li,i)=>{li.classList.toggle("dup",d.has(i));li.querySelector(".dupm").hidden=!d.has(i)})};
+const renderRows=()=>{
+ const n=cfg.rows.length,mn=`${ym}-01`,mx=lastDay(ym);
+ $("rows").innerHTML=cfg.rows.map((r,i)=>`<li class="r" data-i="${i}">
+<div class="rh"><i class="no">${i+1}</i><select class="rf" aria-label="${i+1}番目の面">${[1,2,3,4,5,6,7,8].map(f=>`<option value="${f}"${f===r.face?" selected":""}>${f}号面</option>`).join("")}</select>
+<button class="ic" type="button" data-a="up" aria-label="${i+1}番目を上へ"${i?"":" disabled"}>${ico.up}</button><button class="ic" type="button" data-a="dn" aria-label="${i+1}番目を下へ"${i<n-1?"":" disabled"}>${ico.dn}</button><button class="ic" type="button" data-a="x" aria-label="${i+1}番目を削除">${ico.x}</button></div>
+<input type="date" class="rd" value="${esc(r.date)}" min="${mn}" max="${mx}" aria-label="${i+1}番目の日付">
+<div class="rt"><input type="time" class="r1" step="1800" value="${esc(r.t1)}" aria-label="${i+1}番目の開始"><span>〜</span><input type="time" class="r2" step="1800" value="${esc(r.t2)}" aria-label="${i+1}番目の終了"></div>
+<div class="dupm" hidden>同じ日時・面が重なっています</div></li>`).join("");
+ $("add").disabled=n>=MAXR;
+ markDup();
+};
 const stamp=ms=>{const d=new Date(ms);return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`};
-const faceTxt=()=>cfg.faces.length?cfg.faces.map((n,i)=>`${i+1}位 ${n}号面`).join("\n"):"面未選択";
-const fill=()=>{$("dt").min=`${ym}-01`;$("dt").max=lastDay(ym);$("dt").value=cfg.date;$("t1").value=cfg.t1;$("t2").value=cfg.t2;boxes.forEach(b=>b.checked=cfg.faces.includes(b.value*1))};
+const fill=()=>renderRows();
 const mine=()=>logs.find(l=>l.id===loc.cur);
 const renderLog=()=>{
  const k=key();const list=logs.filter(l=>l.key.startsWith(ym));
@@ -243,14 +250,10 @@ const renderMo=()=>{
  const me=loc.name||"";
  $("mo").innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>{const k=ymOf(m);const done=me&&logs.some(l=>l.key.startsWith(k)&&l.name===me&&l.done);return `<button type="button" data-k="${k}" aria-pressed="${k===ym}" class="${done?"ok":""}">${m}<small>月</small></button>`}).join("");
 };
-$("mo").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;ym=b.dataset.k;cfg=cfgFor(ym);fill();render();const n=$("mo").querySelector(`[data-k="${ym}"]`);n&&(n.focus(),n.scrollIntoView({inline:"center",block:"nearest"}))});
+$("mo").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;ym=b.dataset.k;cfg=cfgFor(ym);renderRows();render();const n=$("mo").querySelector(`[data-k="${ym}"]`);n&&(n.focus(),n.scrollIntoView({inline:"center",block:"nearest"}))});
 $("mo").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const bs=[...$("mo").querySelectorAll("button")];const i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=bs[(i+(e.key==="ArrowRight"?1:11))%12];n.click()});
 const render=()=>{
- $("sd").textContent=`${fmt(cfg.date)} ${time()}`;
- $("cnt").textContent=cfg.faces.length;
- $("ss").textContent=cfg.faces.length?"この順に希望順位をつけて申し込む":"面が選ばれていません";
- $("pri").innerHTML=cfg.faces.map((n,i)=>`<li><i>${i+1}<small>位</small></i><span>${n}号面</span></li>`).join("");
- boxes.forEach(b=>{const i=cfg.faces.indexOf(b.value*1);b.parentNode.querySelector("b").textContent=i<0?"":i+1});
+ $("cnt").textContent=cfg.rows.length;
  renderLog();
  renderMo();
 };
@@ -304,20 +307,43 @@ const push=()=>{
  if(!db||!ready||!canWrite)return;
  clearTimeout(tmr);
  tmr=setTimeout(async()=>{
-  try{await db.doc("cfg/"+ym).set({date:cfg.date,t1:cfg.t1,t2:cfg.t2,faces:cfg.faces});$("sv").textContent="チーム全員の画面に反映しました"}
+  try{await db.doc("cfg/"+ym).set({rows:cfg.rows.map(r=>({...r}))});$("sv").textContent="チーム全員の画面に反映しました"}
   catch(e){canWrite=false;$("sv").textContent="共有できませんでした（通信を確認してください）"}
  },400);
 };
-$("dt").addEventListener("change",()=>{cfg.date=$("dt").value;push()});
-$("t1").addEventListener("change",()=>{cfg.t1=$("t1").value;push()});
-$("t2").addEventListener("change",()=>{cfg.t2=$("t2").value;push()});
-boxes.forEach(b=>b.addEventListener("change",()=>{const n=b.value*1;cfg.faces=cfg.faces.filter(x=>x!==n);if(b.checked)cfg.faces.push(n);push()}));
+$("rows").addEventListener("change",e=>{
+ const li=e.target.closest(".r");if(!li)return;const r=cfg.rows[+li.dataset.i];if(!r)return;const t=e.target;
+ if(t.classList.contains("rf"))r.face=+t.value;
+ else if(t.classList.contains("rd"))r.date=t.value;
+ else if(t.classList.contains("r1")){r.t1=t.value;r.t2=add2h(t.value);li.querySelector(".r2").value=r.t2}
+ else if(t.classList.contains("r2"))r.t2=t.value;
+ markDup();push();
+});
+$("rows").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-a]");if(!b)return;const i=+b.closest(".r").dataset.i,a=b.dataset.a,rs=cfg.rows;
+ let f=null;
+ if(a==="up"&&i>0){[rs[i-1],rs[i]]=[rs[i],rs[i-1]];f=[i-1,"up"]}
+ else if(a==="dn"&&i<rs.length-1){[rs[i+1],rs[i]]=[rs[i],rs[i+1]];f=[i+1,"dn"]}
+ else if(a==="x"){rs.splice(i,1)}
+ renderRows();push();
+ const q=f?$("rows").querySelector(`[data-i="${f[0]}"] [data-a="${f[1]}"]`):null;
+ (q&&!q.disabled?q:$("add")).focus();
+});
+$("add").addEventListener("click",()=>{
+ if(cfg.rows.length>=MAXR)return;
+ const last=cfg.rows[cfg.rows.length-1]||R(firstSat(ym),"09:00","11:00",1);
+ const used=new Set(cfg.rows.filter(r=>r.date===last.date&&r.t1===last.t1).map(r=>r.face));
+ const face=[1,2,3,4,5,6,7,8].find(f=>!used.has(f))||last.face;
+ cfg.rows.push(R(last.date,last.t1,last.t2,face));
+ renderRows();push();
+ const rs=$("rows").querySelectorAll(".r");rs[rs.length-1].querySelector(".rf").focus();
+});
 $("go").addEventListener("click",e=>{
  const nm=(loc.name||"").trim();
  if(!nm){e.preventDefault();openP(true);return}
  if(!db){$("sv").textContent="記録できませんでした（このまま申し込めます）";return}
  const id="l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- const row={name:nm.slice(0,30),uid:loc.uid||"",faces:cfg.faces.slice(),key:key(),started:Date.now(),done:0};
+ const row={name:nm.slice(0,30),uid:loc.uid||"",faces:cfg.rows.map(r=>r.face),key:key(),started:Date.now(),done:0};
  loc.cur=id;saveLoc();
  logs=[{id,...row},...logs.filter(l=>l.id!==id)];render();
  db.doc("log/"+id).set(row).then(()=>{$("sv").textContent="申込開始を記録しました。終わったら「抽選完了」を押してください"}).catch(()=>{$("sv").textContent="記録できませんでした（通信を確認してください）"});
@@ -328,7 +354,7 @@ $("doneBtn").addEventListener("click",async()=>{
  try{await db.doc("log/"+m.id).update({done:t});m.done=t;render();$("sv").textContent="抽選完了を記録しました"}
  catch(e){$("sv").textContent="記録できませんでした"}
 });
-cfg=cfgFor(ym);fill();render();
+cfg=cfgFor(ym);renderRows();render();
 setTimeout(()=>{const n=$("mo").querySelector('[aria-pressed="true"]');n&&n.scrollIntoView({inline:"center",block:"nearest"})},50);
 const ok=s=>/^\d{2}:\d{2}$/.test(s)?s:"";
 (async()=>{
@@ -341,9 +367,13 @@ const ok=s=>/^\d{2}:\d{2}$/.test(s)?s:"";
   db={doc:p=>{const r=F.doc(fs,p);return {set:v=>F.setDoc(r,v),update:v=>F.updateDoc(r,v),delete:()=>F.deleteDoc(r)}},collection:p=>wq(F.collection(fs,p))};
   db.collection("cfg").onSnapshot(q=>{
    const o={};
-   q.docs.forEach(s=>{const d=s.data();o[s.id]={date:/^\d{4}-\d{2}-\d{2}$/.test(d.date)?d.date:"",t1:ok(d.t1),t2:ok(d.t2),faces:Array.isArray(d.faces)?d.faces.map(Number).filter(n=>n>=1&&n<=8):[]}});
+   const okd=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v:"",okf=v=>{v=Number(v);return v>=1&&v<=8?v:1};
+   q.docs.forEach(s=>{const d=s.data();
+    if(Array.isArray(d.rows))o[s.id]={rows:d.rows.slice(0,MAXR).map(r=>R(okd(r.date),ok(r.t1),ok(r.t2),okf(r.face)))};
+    else o[s.id]={rows:(Array.isArray(d.faces)?d.faces:[]).slice(0,MAXR).map(f=>R(okd(d.date),ok(d.t1),ok(d.t2),okf(f)))};
+   });
    cfgs=o;cfg=cfgFor(ym);
-   if(!document.activeElement||!["dt","t1","t2"].includes(document.activeElement.id))fill();
+   if(!$("rows").contains(document.activeElement))renderRows();
    render();
    if(!q.metadata||!q.metadata.fromCache)ready=true;
   },()=>{});
