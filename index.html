@@ -43,7 +43,7 @@ input,select,button,a{font:16px "Noto Sans JP",sans-serif}
 input[type=date],input[type=time]{display:block;-webkit-appearance:none;appearance:none;max-width:100%;text-align:left}
 input::-webkit-date-and-time-value{text-align:left;margin:0}
 input[type=date],input[type=time],.nm{width:100%;padding:10px 12px;border-radius:4px;border:1px solid var(--line);background:#0c0c0c;color:var(--ink);min-height:48px;color-scheme:dark}
-.rows{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .r{border:1px solid var(--line);border-radius:6px;background:#0c0c0c;padding:10px;display:grid;gap:8px}
 .r.dup{border-color:#c0392b}
 .rh{display:flex;align-items:center;gap:8px}
@@ -86,8 +86,6 @@ a.go{display:block;margin:4px 6px 8px;background:var(--gold);color:#111;text-ali
 .sv{color:var(--mute);font-size:12px;text-align:center;min-height:1.4em;margin-bottom:18px}
 </style>
  <section class="card">
-  <div class="top"><div class="d">抽選申込一覧</div><div class="n"><span id="cnt"></span><small>／12コマ</small></div></div>
-  <div class="ss">番号が優先順位です。▲▼で入れ替えできます</div>
   <ol class="rows" id="rows"></ol>
   <button class="add" id="add" type="button">＋ 申込を追加</button>
  </section>
@@ -253,7 +251,6 @@ const renderMo=()=>{
 $("mo").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;ym=b.dataset.k;cfg=cfgFor(ym);renderRows();render();const n=$("mo").querySelector(`[data-k="${ym}"]`);n&&(n.focus(),n.scrollIntoView({inline:"center",block:"nearest"}))});
 $("mo").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const bs=[...$("mo").querySelectorAll("button")];const i=bs.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=bs[(i+(e.key==="ArrowRight"?1:11))%12];n.click()});
 const render=()=>{
- $("cnt").textContent=cfg.rows.length;
  renderLog();
  renderMo();
 };
