@@ -135,9 +135,9 @@ button.done[hidden]{display:none}
 <div style="height:calc(32px + env(safe-area-inset-bottom))"></div>
 
 <style>
-.tb{position:absolute;top:calc(12px + env(safe-area-inset-top));left:86px;right:86px;margin:0 auto;max-width:400px;box-sizing:border-box;z-index:25;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px;border-radius:999px;background:rgba(18,18,18,.72);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(200,181,140,.35);box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.tb{position:absolute;top:calc(12px + env(safe-area-inset-top));left:86px;right:86px;margin:0 auto;max-width:400px;box-sizing:border-box;height:66px;grid-template-rows:minmax(0,1fr);z-index:25;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px;border-radius:999px;background:rgba(18,18,18,.72);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(200,181,140,.35);box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
 .tb i{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:999px;background:var(--gold);box-shadow:0 4px 14px rgba(200,181,140,.35);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.tb a{position:relative;z-index:1;display:grid;justify-items:center;gap:1px;padding:7px 0 6px;min-height:52px;border-radius:999px;color:var(--mute);text-decoration:none;font-family:"M PLUS 1p",sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;transition:color .25s}
+.tb a{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;gap:1px;padding:0;min-height:0;border-radius:999px;color:var(--mute);text-decoration:none;font-family:"M PLUS 1p",sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;transition:color .25s}
 .tb a svg{width:22px;height:22px}
 .tb a[aria-current=page]{color:#111}
 .tb a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
