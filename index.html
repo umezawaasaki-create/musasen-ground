@@ -29,13 +29,7 @@ input,select,button,a{font:16px "Noto Sans JP",sans-serif}
 .hero .meta{color:var(--mute);font-size:13px}
 .rule{height:1px;max-width:340px;margin:20px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 </style>
-<header class="hero">
- <img class="emb" src="logo.png" alt="ムサセン" width="88" height="88">
- <h1>抽選申込</h1>
- <div class="sub" id="gname">ガス橋緑地野球場</div>
- <div class="meta" id="gmeta">うぐいすネット</div>
- <div class="rule"></div>
-</header>
+<div style="height:calc(96px + env(safe-area-inset-top))"></div>
 
 <style>
 .lb{display:block;color:var(--mute);font-size:12px;margin-bottom:4px}
@@ -162,8 +156,6 @@ const show=()=>{
  for(const id in V)document.getElementById("v-"+id).hidden=id!==k;
  document.querySelectorAll(".tb a").forEach(a=>{if(a.dataset.v===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  document.getElementById("tbi").style.transform=`translateX(${V[k][1]*100}%)`;
- document.getElementById("gname").textContent=V[k][0];
- document.getElementById("gmeta").textContent=k==="gasbashi"?"うぐいすネット":"\u00a0";
 };
 addEventListener("hashchange",()=>{show();scrollTo(0,0)});
 show();
