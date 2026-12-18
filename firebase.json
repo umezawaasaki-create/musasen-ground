@@ -1,0 +1,9 @@
+{
+  "hosting": {
+    "site": "musasen-ground",
+    "public": ".",
+    "ignore": ["firebase.json", "firestore.rules", "README.md", ".github/**", "**/.*"],
+    "headers": [{ "source": "**/*.@(js|html|json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+  },
+  "firestore": { "rules": "firestore.rules" }
+}
